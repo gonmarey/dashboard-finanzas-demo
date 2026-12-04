@@ -1,0 +1,50 @@
+# Instrumentos de la demo: una cartera de ejemplo genérica. Nombres e ISIN inventados
+# (prefijo ZZ, que no es ningún país). Las participaciones NO van aquí: las genera
+# generate_demo_data.py en la base de datos.
+# ter: fracción (0.0012 = 0,12%). transferable: fondo traspasable (difiere la plusvalía).
+instruments:
+  - id: ZZEJRVG00001
+    name: Fondo Ejemplo Renta Variable Global Acc EUR
+    type: fund
+    asset_class: equity
+    bucket: Equity
+    ter: 0.0020
+    transferable: true
+    platform: Bróker Ejemplo
+
+  - id: ZZEJRFE00002
+    name: Fondo Ejemplo Renta Fija Euro Acc EUR
+    type: fund
+    asset_class: bond
+    bucket: Bonds
+    ter: 0.0015
+    transferable: true
+    platform: Bróker Ejemplo
+
+  - id: ZZEJINM00003
+    name: ETF Ejemplo Inmobiliario Europa Acc
+    type: etf
+    asset_class: real_estate
+    bucket: RealEstate
+    ter: 0.0025
+    transferable: false
+    platform: Bróker Ejemplo
+
+  - id: ZZEJACC00004
+    name: Acción Ejemplo Industrial SA
+    type: stock
+    asset_class: equity
+    bucket: Equity
+    ter: 0
+    transferable: false
+    platform: Bróker Ejemplo
+
+  - id: ZZEJBMK00005
+    name: Índice Ejemplo Mixto 60/40
+    type: etf
+    asset_class: equity
+    bucket: Equity
+    in_portfolio: false
+
+# Índice de referencia para comparar la rentabilidad (TWR).
+benchmark: ZZEJBMK00005

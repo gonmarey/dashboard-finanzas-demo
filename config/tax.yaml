@@ -1,0 +1,23 @@
+# Escala de la base liquidable del ahorro (IRPF): tramo estatal + autonómico (9,5+9,5, 10,5+10,5,
+# 11,5+11,5, 13,5+13,5, 15+15). Verificada contra el Manual práctico IRPF 2025 de la AEAT
+# (art. 66.1 y 76 LIRPF); sin cambios anunciados para 2026.
+fiscal_year: 2026
+verified_on: 2026-09-30
+source: "AEAT, Manual práctico de Renta 2025 — Gravamen de la base liquidable del ahorro"
+savings_base_brackets:
+  - { up_to: 6000,   rate: 0.19 }
+  - { up_to: 50000,  rate: 0.21 }
+  - { up_to: 200000, rate: 0.23 }
+  - { up_to: 300000, rate: 0.27 }
+  - { up_to: null,   rate: 0.30 }
+
+# Norma antiaplicación de pérdidas (art. 33.5 e/f LIRPF): recompra de valores homogéneos.
+wash_sale_months: 2           # valores admitidos a negociación (ETF, acciones)
+wash_sale_months_unlisted: 12 # no cotizados, incl. fondos de inversión
+
+# Compensación en la base del ahorro (art. 49 LIRPF): el saldo negativo de ganancias y
+# pérdidas compensa hasta este % del saldo positivo de rendimientos del capital mobiliario.
+cross_compensation_limit: 0.25
+
+# Retención sobre intereses de cuentas: el banco abona el neto; en la Renta se declara el íntegro.
+interest_withholding: 0.19

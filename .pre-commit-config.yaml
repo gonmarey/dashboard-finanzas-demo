@@ -1,0 +1,18 @@
+repos:
+  - repo: local
+    hooks:
+      - id: block-secrets-and-data
+        name: Block secrets and personal data
+        entry: scripts/check_no_secrets.sh
+        language: script
+        pass_filenames: true
+      - id: ruff
+        name: ruff
+        entry: uv run ruff check --fix --force-exclude
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format --force-exclude
+        language: system
+        types: [python]

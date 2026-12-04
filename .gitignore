@@ -1,0 +1,48 @@
+# Strict allowlist: everything at the top level is ignored unless listed here. Personal files
+# (databases, statements, exports, .env) dropped into the repo by mistake stay out of git.
+/*
+!/.gitignore
+!/.env.example
+!/.pre-commit-config.yaml
+!/.github/
+!/README.md
+!/LICENSE
+!/pyproject.toml
+!/uv.lock
+!/alembic.ini
+!/generate_demo_data.py
+!/app/
+!/config/
+!/connectors/
+!/core/
+!/docs/
+!/jobs/
+!/mcp_server/
+!/scripts/
+!/tests/
+!/web/
+
+# Never, in any folder: secrets, databases, bank/broker exports, logs, packaged bundles.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.db
+*.db-*
+*.sqlite*
+*.xls
+*.xlsx
+*.csv
+*.ofx
+*.pdf
+*.log
+*.mcpb
+*.local.yaml
+secrets/
+
+# Tooling
+__pycache__/
+*.py[cod]
+.DS_Store

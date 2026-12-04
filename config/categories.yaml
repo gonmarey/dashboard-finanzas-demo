@@ -1,0 +1,94 @@
+# Categorías y reglas de categorización: un ejemplo genérico para la demo.
+# kind: income | expense | internal (ni gasto ni ingreso) | investment (aportación)
+# Las categorías de gasto son NETAS: un reembolso (Bizum recibido marcado como tal) resta del gasto.
+# fixed: gasto fijo por naturaleza (además, los cargos que se repiten cada mes con un importe
+# parecido se detectan como fijos automáticamente, salvo en las categorías con variable: true).
+
+# Grupos de gasto, en este orden. slot = color fijo de la paleta (0-7).
+groups:
+  - { name: Hogar,        icon: home,           slot: 3 }
+  - { name: Alimentación, icon: shopping_cart,  slot: 0 }
+  - { name: Transporte,   icon: commute,        slot: 4 }
+  - { name: Ocio,         icon: local_activity, slot: 1 }
+  - { name: Salud,        icon: favorite,       slot: 2 }
+  - { name: Compras,      icon: shopping_bag,   slot: 5 }
+  - { name: Otros,        icon: category,       slot: 6 }
+
+categories:
+  # --- Ingresos
+  - { name: Nómina,          kind: income, icon: payments,       slot: 0 }
+  - { name: Trabajos extra,  kind: income, icon: work,           slot: 3 }
+  - { name: Intereses,       kind: income, icon: savings,        slot: 4 }
+  - { name: Bizum recibido,  kind: income, icon: phone_iphone,   slot: 7 }
+  - { name: Otros ingresos,  kind: income, icon: add_card,       slot: 6 }
+  # --- Gastos
+  - { name: Alquiler,              kind: expense, group: Hogar, icon: key, fixed: true }
+  - { name: Suministros,           kind: expense, group: Hogar, icon: bolt, fixed: true }
+  - { name: Internet y móvil,      kind: expense, group: Hogar, icon: wifi, fixed: true }
+  - { name: Seguro de hogar,       kind: expense, group: Hogar, icon: shield, fixed: true }
+  - { name: Supermercado,          kind: expense, group: Alimentación, icon: shopping_cart }
+  - { name: Restaurantes,          kind: expense, group: Alimentación, icon: restaurant }
+  - { name: Transporte público,    kind: expense, group: Transporte, icon: directions_bus, fixed: true }
+  - { name: Taxi y VTC,            kind: expense, group: Transporte, icon: local_taxi }
+  - { name: Ocio y cultura,        kind: expense, group: Ocio, icon: theater_comedy }
+  - { name: Viajes,                kind: expense, group: Ocio, icon: luggage }
+  - { name: Suscripciones,         kind: expense, group: Ocio, icon: subscriptions, fixed: true }
+  - { name: Gimnasio,              kind: expense, group: Salud, icon: fitness_center, fixed: true }
+  - { name: Salud,                 kind: expense, group: Salud, icon: medical_services }
+  - { name: Ropa,                  kind: expense, group: Compras, icon: checkroom }
+  - { name: Hogar y tecnología,    kind: expense, group: Compras, icon: devices }
+  - { name: Regalos,               kind: expense, group: Compras, icon: redeem }
+  - { name: Comisiones e impuestos, kind: expense, group: Otros, icon: gavel }
+  - { name: Otros gastos,          kind: expense, group: Otros, icon: more_horiz }
+  # --- No computable (ni gasto ni ingreso)
+  - { name: Entre cuentas propias, kind: internal,   icon: sync_alt,    slot: 0 }
+  - { name: Inversión,             kind: investment, icon: trending_up, slot: 2 }
+  - { name: Pago de tarjeta,       kind: internal,   icon: credit_card, slot: 1 }
+  - { name: Otros movimientos,     kind: internal,   icon: swap_vert,   slot: 6 }
+
+# Bizum enviado: se categoriza por su concepto (lo que va tras ":"); si no dice nada,
+# bizum_default. Bizum recibido: bizum_received, salvo que el usuario cree una regla.
+bizum_default: Otros gastos
+bizum_received: Bizum recibido
+bizum_concepts:
+  - { pattern: "re:\\b(cena|comida|almuerzo|desayuno|cafe)", category: Restaurantes }
+  - { pattern: "re:\\b(regalo|cumple)", category: Regalos, direction: out }
+  - { pattern: "re:\\b(entradas|cine|concierto|teatro)", category: Ocio y cultura }
+  - { pattern: "re:\\b(viaje|hotel|billetes)", category: Viajes }
+  - { pattern: "re:\\b(taxi)\\b", category: Taxi y VTC }
+  - { pattern: "re:\\b(compra|super)\\b", category: Supermercado }
+
+# Ingresos de Nómina que en realidad son un bonus (se muestran como "Bonus" en los análisis).
+bonus_patterns: ["Gratificacion"]
+
+# Reglas: substring sin distinguir mayúsculas/acentos (prefijo "re:" = regex).
+# direction: in (abono) | out (cargo) | any. Gana la de menor priority.
+# Las transferencias a/desde tu propio nombre se detectan con own_names (accounts.yaml).
+# Tus correcciones en la UI se guardan como reglas de usuario (prioridad sobre estas).
+# Todos los comercios de la demo son ficticios.
+rules:
+  - { pattern: "Nomina",                  category: Nómina,          direction: in, priority: 10 }
+  - { pattern: "Factura Cliente",         category: Trabajos extra,  direction: in, priority: 10 }
+  - { pattern: "Intereses",               category: Intereses,       direction: in, priority: 10 }
+  - { pattern: "Devolucion Hacienda",     category: Otros ingresos,  direction: in, priority: 10 }
+  - { pattern: "Aportacion Broker",       category: Inversión,       direction: out, priority: 10 }
+  - { pattern: "Venta Broker",            category: Otros movimientos, direction: in, priority: 10 }
+  - { pattern: "Pago Tarjeta Credito",    category: Pago de tarjeta, priority: 10 }
+  - { pattern: "Alquiler Vivienda",       category: Alquiler,        direction: out, priority: 10 }
+  - { pattern: "Comision Mantenimiento",  category: Comisiones e impuestos, priority: 20 }
+  - { pattern: "re:\\b(electricidad|agua|gas natural)\\b", category: Suministros, priority: 20 }
+  - { pattern: "Operadora Ejemplo",       category: Internet y móvil, priority: 20 }
+  - { pattern: "Seguro Hogar",            category: Seguro de hogar, priority: 20 }
+  - { pattern: "Abono Transporte",        category: Transporte público, priority: 20 }
+  - { pattern: "re:\\b(metro|autobus|cercanias)\\b", category: Transporte público, priority: 40 }
+  - { pattern: "re:\\b(taxi|vtc)\\b",     category: Taxi y VTC,      priority: 50 }
+  - { pattern: "re:\\b(supermercado|mercado|fruteria|panaderia)", category: Supermercado, priority: 50 }
+  - { pattern: "re:\\b(restaurante|cafeteria|pizzeria|taberna|bar )", category: Restaurantes, priority: 60 }
+  - { pattern: "re:\\b(cine|teatro|museo|concierto|libreria)", category: Ocio y cultura, priority: 50 }
+  - { pattern: "re:\\b(hotel|hostal|aerolinea|billetes|tren)", category: Viajes, priority: 50 }
+  - { pattern: "re:\\b(streaming|musica online|nube)", category: Suscripciones, priority: 50 }
+  - { pattern: "Gimnasio",                category: Gimnasio,        priority: 50 }
+  - { pattern: "re:\\b(farmacia|clinica|dental|optica)", category: Salud, priority: 50 }
+  - { pattern: "re:\\b(moda|zapateria)",  category: Ropa,            priority: 50 }
+  - { pattern: "re:\\b(electronica|muebles|ferreteria)", category: Hogar y tecnología, priority: 50 }
+  - { pattern: "re:\\b(floristeria|jugueteria)", category: Regalos,   priority: 50 }

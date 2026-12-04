@@ -1,0 +1,10 @@
+# Cuentas de la demo: un ejemplo genérico con entidades y titular ficticios. Con datos reales,
+# este archivo vive en tu carpeta de configuración, fuera del repositorio (FINANZAS_CONFIG_DIR).
+# Los IBAN solo sirven para detectar transferencias entre cuentas propias; en la base de datos
+# se guarda su hash, nunca el IBAN en claro. La demo no usa ninguno.
+accounts:
+  - { name: Cuenta corriente, institution: Banco Ejemplo,  type: current }
+  - { name: Bróker,           institution: Bróker Ejemplo, type: broker, holds_cash: false }
+
+# Titular tal y como aparece en los conceptos bancarios (transferencias propias = internas).
+own_names: ["Alex Ejemplo"]

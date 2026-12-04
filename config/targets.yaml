@@ -1,0 +1,10 @@
+# Asignación objetivo por clase de activo sobre el patrimonio (posiciones + liquidez).
+# Los pesos suman 1. band = tolerancia absoluta (0.05 = ±5 pp) antes de avisar de desviación.
+# Editable desde el dashboard (Ajustes → Objetivos); se valida antes de guardar.
+buckets:
+  Equity:     { weight: 0.50, band: 0.05 }
+  Bonds:      { weight: 0.30, band: 0.05 }
+  RealEstate: { weight: 0.05, band: 0.02 }
+  Cash:       { weight: 0.15, band: 0.05 }
+
+cash_buffer_eur: 5000

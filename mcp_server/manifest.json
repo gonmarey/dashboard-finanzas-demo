@@ -1,0 +1,71 @@
+{
+  "manifest_version": "0.3",
+  "name": "finanzas-dashboard",
+  "display_name": "Finanzas demo (read-only)",
+  "version": "1.0.0",
+  "description": "Read-only access to the finance dashboard's data: positions, net worth, monthly cash flow and last update. Ships with synthetic demo data.",
+  "long_description": "Local, read-only MCP server. It reads a single JSON file written by the dashboard (jobs/export_mcp.py): by default the synthetic demo data bundled with the extension. It never opens the database, holds no credentials, has no write tools and opens no network connection or port: it talks to Claude Desktop over stdin/stdout only. Python standard library only.",
+  "author": {
+    "name": "dashboard-finanzas-demo"
+  },
+  "server": {
+    "type": "python",
+    "entry_point": "server/main.py",
+    "mcp_config": {
+      "command": "python3",
+      "args": [
+        "${__dirname}/server/main.py",
+        "--data",
+        "${user_config.data_file}"
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "get_positions",
+      "description": "Positions: name, ISIN, platform, value, weight and price date"
+    },
+    {
+      "name": "get_net_worth_history",
+      "description": "Net worth at each month end"
+    },
+    {
+      "name": "get_cashflow",
+      "description": "Income, expenses and savings for a month (YYYY-MM)"
+    },
+    {
+      "name": "get_last_update",
+      "description": "Date of the data, the prices and each source"
+    }
+  ],
+  "user_config": {
+    "data_file": {
+      "type": "file",
+      "title": "Data file",
+      "description": "finanzas.json written by jobs/export_mcp.py. Leave empty to use the bundled demo data.",
+      "required": false,
+      "default": "${__dirname}/data/finanzas.json"
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.9"
+    }
+  },
+  "keywords": [
+    "finance",
+    "net worth",
+    "read-only",
+    "demo"
+  ],
+  "icon": "icon.png"
+}

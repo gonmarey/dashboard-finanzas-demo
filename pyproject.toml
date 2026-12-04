@@ -1,0 +1,44 @@
+[project]
+name = "dashboard-finanzas-demo"
+version = "1.0.0"
+description = "Local-first personal finance dashboard (demo with synthetic data)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.0",
+    "pandas>=3.0.6",
+    "pydantic>=2",
+    "python-dotenv>=1.2.3",
+    "pyyaml>=6.0.3",
+    "sqlalchemy>=2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["core", "connectors", "jobs", "app"]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.168.3",
+    "pre-commit>=4.6.2",
+    "pytest>=9.1.1",
+    "requests>=2.34.2",
+    "ruff>=0.16.9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["core/db/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
